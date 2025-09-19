@@ -125,6 +125,7 @@ class AssetMasterController extends GetxController {
       //   );
       // }
     } catch (e) {
+      print("error is --------> ${e.toString()}");
       showCustomSnackbar(
         "Error: Failed to process coach data",
         bgColor: Colors.red,
@@ -136,4 +137,5 @@ class AssetMasterController extends GetxController {
     // call here asset details api here...
     await fetchMasterDataById(assetId);
   }
+
 }

@@ -6,6 +6,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:rollingstock/common_function/widgets/text.dart';
 import 'package:rollingstock/features/asset_master/controllers/asset_master_controller.dart';
 
+import '../../../common_function/widgets/datepicker.dart';
 import '../../../common_function/widgets/dropdown.dart';
 import '../../../common_function/widgets/text_static.dart';
 
@@ -39,14 +40,19 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
   final contactPhoneController = TextEditingController();
   final addressController = TextEditingController();
   final manufacturerController = TextEditingController();
-  final builtDateController = TextEditingController();
+  /*final builtDateController = TextEditingController();
   final commissionedDateController = TextEditingController();
-  final condemnedDateController = TextEditingController();
+  final condemnedDateController = TextEditingController();*/
   final remarksController = TextEditingController();
   final createdByController = TextEditingController();
+  final operationalStatusController = TextEditingController();
   String assetID = '';
   /*---------------------------------------------------not required fields--------------------------------------*/
   final validFlag = TextEditingController();
+
+  DateTime? commissioningDate;
+  DateTime? builtDate;
+  DateTime? condemnationDate;
 
 
   bool _isSubmitting = false;
@@ -72,10 +78,10 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
     // Assign dropdowns (RxnString to non-reactive)
 
     if (controller.assetModel?.assetMaster?.assetNo != null) {
-      assetTypeController.text = controller.assetModel?.assetMaster?.assetNo  ?? '';
+      assetNoController.text = controller.assetModel?.assetMaster?.assetNo  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.assetType != null) {
+   /* if (controller.assetModel?.assetMaster?.assetType?.assetType != null) {
         assetTypeController.text = controller.assetModel?.assetMaster?.assetType?.assetType  ?? '';
     }
 
@@ -84,7 +90,7 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
     }
 
     if (controller.assetModel?.assetMaster?.assetType?.assetSubType != null) {
-      assetSubTypeController.text = controller.assetModel?.assetMaster?.assetType?.assetCategory  ?? '';
+      assetSubTypeController.text = controller.assetModel?.assetMaster?.assetType?.assetSubType  ?? '';
     }
 
     if (controller.assetModel?.assetMaster?.assetType?.designType != null) {
@@ -102,12 +108,12 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
     if (controller.assetModel?.assetMaster?.assetType?.codalLifeMonths != null) {
       codalLifeMonthsController.text = controller.assetModel?.assetMaster?.assetType?.codalLifeMonths.toString()  ?? '';
     }
-
+*/
     if (controller.assetModel?.assetMaster?.assetType?.validFlag != null) {
       validFlag.text = controller.assetModel?.assetMaster?.assetType?.validFlag.toString()  ?? '';
     }
     /*---------------------------------------------------not required fields--------------------------------------*/
-    if (controller.assetModel?.assetMaster?.owner?.ownerCode != null) {
+    /*if (controller.assetModel?.assetMaster?.owner?.ownerCode != null) {
       ownerCodeController.text = controller.assetModel?.assetMaster?.owner?.ownerCode  ?? '';
     }
 
@@ -138,33 +144,37 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
     if (controller.assetModel?.assetMaster?.owner?.address != null) {
       addressController.text = controller.assetModel?.assetMaster?.owner?.address  ?? '';
     }
-
+*/
     if (controller.assetModel?.assetMaster?.depot != null) {
       depotController.text = controller.assetModel?.assetMaster?.depot  ?? '';
     }
 
     if (controller.assetModel?.assetMaster?.manufacturer != null) {
-      depotController.text = controller.assetModel?.assetMaster?.manufacturer  ?? '';
+      manufacturerController.text = controller.assetModel?.assetMaster?.manufacturer  ?? '';
     }
 
     if (controller.assetModel?.assetMaster?.builtDate != null) {
-      depotController.text = controller.assetModel?.assetMaster?.builtDate  ?? '';
+      builtDate = DateTime.tryParse(controller.assetModel!.assetMaster!.builtDate.toString());
     }
 
     if (controller.assetModel?.assetMaster?.commissionedDate != null) {
-      depotController.text = controller.assetModel?.assetMaster?.commissionedDate  ?? '';
+      commissioningDate = DateTime.tryParse(controller.assetModel!.assetMaster!.commissionedDate.toString());
     }
 
     if (controller.assetModel?.assetMaster?.condemnedDate != null) {
-      depotController.text = controller.assetModel?.assetMaster?.condemnedDate  ?? '';
+      condemnationDate = DateTime.tryParse(controller.assetModel!.assetMaster!.condemnedDate.toString());
     }
 
     if (controller.assetModel?.assetMaster?.remarks != null) {
-      depotController.text = controller.assetModel?.assetMaster?.remarks  ?? '';
+      remarksController.text = controller.assetModel?.assetMaster?.remarks  ?? '';
     }
 
     if (controller.assetModel?.assetMaster?.createdBy != null) {
-      depotController.text = controller.assetModel?.assetMaster?.createdBy  ?? '';
+      createdByController.text = controller.assetModel?.assetMaster?.createdBy  ?? '';
+    }
+
+    if (controller.assetModel?.assetMaster?.operationalStatus != null) {
+      operationalStatusController.text = controller.assetModel?.assetMaster?.operationalStatus  ?? '';
     }
 
     if (controller.assetModel?.assetMaster?.dk != null) {
@@ -183,7 +193,6 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
   Widget build(BuildContext context) {
     final AssetMasterController controller = Get.find<AssetMasterController>();
     setValue();
-
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: EdgeInsets.symmetric(
@@ -250,7 +259,7 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
                           controller: assetNoController,
                           width: 300,
                         ),
-                        CustomTextField(
+                       /* CustomTextField(
                           label: "Asset Category",
                           controller: assetCategoryController,
                           isRequired: true,
@@ -291,18 +300,136 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
                           isRequired: true,
                           maxLength: 15,
                           width: 300,
+                        ),*/
+                       /* CustomTextField(
+                          label: "Codal Life Months",
+                          controller: codalLifeMonthsController,
+                          isRequired: true,
+                          maxLength: 15,
+                          width: 300,
+                        ),*/
+                      /*  CustomTextField(
+                          label: "Owner Code",
+                          controller: ownerCodeController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
                         ),
                         CustomTextField(
-                          label: "Is Asset Valid",
+                          label: "Owner Short Name",
+                          controller: ownerShortNameController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomStaticField(
+                          label: "Owner Full Name",
+                          value: ownerFullNameController.text,
+                          isRequired: false,
+                          width: 300,
+                        ),
+                        CustomTextField(
+                          label: "Owner Type",
+                          controller: ownerTypeController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomTextField(
+                          label: "Contact Person",
+                          controller: contactPersonController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomStaticField(
+                          label: "Contact Email",
+                          value: contactEmailController.text,
+                          isRequired: false,
+                          width: 300,
+                        ),
+                        CustomTextField(
+                          label: "Contact Phone",
+                          controller: contactPhoneController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),*/
+                        CustomTextField(
+                          label: "Depot",
+                          controller: depotController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomTextField(
+                          label: "Manufacturer",
+                          controller: manufacturerController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomTextField(
+                          label: "Operational Status",
+                          controller: operationalStatusController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomDateField(
+                          label: "Commissioned Date",
+                          date: commissioningDate,
+                          isRequired: true,
+                          width: 300,
+                          onTap: () =>
+                              _selectDate(context, "Commissioned Date", (d) {
+                                setState(() => commissioningDate = d);
+                              }),
+                        ),
+                        CustomDateField(
+                          label: "Condemned Date",
+                          date: condemnationDate,
+                          isRequired: true,
+                          width: 300,
+                          onTap: () =>
+                              _selectDate(context, "Condemned Date", (d) {
+                                setState(() => condemnationDate = d);
+                              }),
+                        ),
+                      /*  CustomStaticField(
+                          label: "Address",
+                          value: addressController.text,
+                          isRequired: false,
+                          width: 300,
+                        ),*/
+                        CustomDateField(
+                          label: "Built Date",
+                          date: builtDate,
+                          isRequired: true,
+                          width: 300,
+                          onTap: () =>
+                              _selectDate(context, "Built Date", (d) {
+                                setState(() => builtDate = d);
+                              }),
+                        ),
+                        CustomTextField(
+                          label: "Valid Flag",
                           controller: validFlag,
                           isRequired: true,
                           maxLength: 15,
                           width: 300,
                         ),
                         CustomTextField(
-                          label: "Codal Life Months",
-                          controller: codalLifeMonthsController,
-                          isRequired: true,
+                          label: "Remarks",
+                          controller: remarksController,
+                          isRequired: false,
+                          maxLength: 15,
+                          width: 300,
+                        ),
+                        CustomTextField(
+                          label: "Created By",
+                          controller: createdByController,
+                          isRequired: false,
                           maxLength: 15,
                           width: 300,
                         ),
@@ -330,28 +457,33 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
                               setState(() => _isSubmitting = true);
                               final data = {
                                 {
+                                  "dk" : assetID,
                                   "assetNo": assetNoController.text,
-                                  "assetType": {
-                                    "dk": assetID,
-                                    "assetCategory": assetCategoryController.text,
-                                    "assetType": assetSubTypeController.text,
-                                    "designType": designTypeController.text,
-                                    "assetSubType": assetSubTypeController.text,
-                                    "traction": tractionController.text,
-                                    "gaugeType": gaugeTypeController.text,
-                                    "codalLifeMonths": codalLifeMonthsController.text,
-                                    "validFlag": validFlag.text,
-                                  },
-                                  "depot": depotController.text,
-                                  "manufacturer": manufacturerController.text,
-                                  "builtDate": builtDateController.text,
-                                  "commissionedDate": commissionedDateController.text,
-                                  "condemnedDate": condemnedDateController.text,
-                                  "remarks": remarksController.text,
-                                  "createdBy": createdByController.text,
+                                 "depot": depotController.text,
+                                 "manufacturer": manufacturerController.text,
+                                 "builtDate": builtDate?.toIso8601String(),
+                                 "commissionedDate": commissioningDate?.toIso8601String(),
+                                 "condemnedDate": condemnationDate?.toIso8601String(),
+                                  "operationalStatus": operationalStatusController.text,
+                                  "validFlag" :validFlag.text,
+                                 "remarks": remarksController.text,
+                                 "createdBy": createdByController.text,
                                 }
                               };
                               // TODO: collect data & submit
+                              Get.dialog(
+                                Center(child: CircularProgressIndicator()),
+                                barrierDismissible: false,
+                              );
+                              final finalData = data.first.map((key, value) {
+                                return MapEntry(key, value == "" ? null : value);
+                              });
+
+                              controller.saveAssetMasterDetail(finalData);
+
+                              setState(() {
+                                _isSubmitting = false;
+                              });
                               setState(() => _isSubmitting = false);
                             } else {
                               // optional: show validation errors

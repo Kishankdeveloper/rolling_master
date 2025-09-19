@@ -50,11 +50,11 @@ class AssetDetailScreen extends StatelessWidget {
 
                 final items = [
                   buildInfoCard(
-                    keyLabel: 'AssetID',
+                    keyLabel: 'Asset No',
                     valueLabel: assetModel.assetMaster?.assetNo ?? '--',
                     width: constraints.maxWidth / crossAxisCount - 16,
                   ),
-                  buildInfoCard(
+                 /* buildInfoCard(
                     keyLabel: 'Asset Type',
                     valueLabel:
                     assetModel.assetMaster?.assetType?.assetType ?? '--',
@@ -85,15 +85,15 @@ class AssetDetailScreen extends StatelessWidget {
                         ?.toString() ??
                         '--',
                     width: constraints.maxWidth / crossAxisCount - 16,
-                  ),
+                  ),*/
                   buildInfoCard(
                     keyLabel: 'Valid Flag',
-                    valueLabel: assetModel.assetMaster?.assetType?.validFlag
+                    valueLabel: assetModel.assetMaster?.validFlag
                         .toString() ??
                         '--',
                     width: constraints.maxWidth / crossAxisCount - 16,
                   ),
-                  buildInfoCard(
+                 /* buildInfoCard(
                     keyLabel: 'Owner Code',
                     valueLabel:
                     assetModel.assetMaster?.owner?.ownerCode ?? '--',
@@ -140,7 +140,7 @@ class AssetDetailScreen extends StatelessWidget {
                     valueLabel:
                     assetModel.assetMaster?.owner?.address ?? '--',
                     width: constraints.maxWidth / crossAxisCount - 16,
-                  ),
+                  ),*/
                   buildInfoCard(
                     keyLabel: 'Depot',
                     valueLabel: assetModel.assetMaster?.depot ?? '--',
@@ -154,19 +154,25 @@ class AssetDetailScreen extends StatelessWidget {
                   ),
                   buildInfoCard(
                     keyLabel: 'Built Date',
-                    valueLabel: assetModel.assetMaster?.builtDate ?? '--',
+                    valueLabel: assetModel.assetMaster!.builtDate.toString(),
                     width: constraints.maxWidth / crossAxisCount - 16,
                   ),
                   buildInfoCard(
                     keyLabel: 'Commissioned Date',
                     valueLabel:
-                    assetModel.assetMaster?.commissionedDate ?? '--',
+                    assetModel.assetMaster!.commissionedDate.toString(),
                     width: constraints.maxWidth / crossAxisCount - 16,
                   ),
                   buildInfoCard(
                     keyLabel: 'Condemned Date',
                     valueLabel:
-                    assetModel.assetMaster?.condemnedDate ?? '--',
+                    assetModel.assetMaster!.condemnedDate.toString(),
+                    width: constraints.maxWidth / crossAxisCount - 16,
+                  ),
+                  buildInfoCard(
+                    keyLabel: 'Operational Status',
+                    valueLabel:
+                    assetModel.assetMaster!.operationalStatus.toString(),
                     width: constraints.maxWidth / crossAxisCount - 16,
                   ),
                   buildInfoCard(
@@ -181,14 +187,27 @@ class AssetDetailScreen extends StatelessWidget {
                   ),
                 ];
 
-                return GridView.count(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  crossAxisCount: crossAxisCount,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: (constraints.maxWidth / crossAxisCount) / 100,
-                  children: items,
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      GridView.count(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        crossAxisCount: crossAxisCount,
+                        mainAxisSpacing: 16,
+                        crossAxisSpacing: 16,
+                        childAspectRatio: (constraints.maxWidth / crossAxisCount) / 100,
+                        children: items,
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Text("Asset Details :-", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, decoration: TextDecoration.underline, fontSize: 16),
+                      )
+                    ],
+                  ),
                 );
               },
             ),
