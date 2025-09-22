@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:rollingstock/features/asset_master/models/asset_list_model.dart';
 import 'package:rollingstock/features/asset_master/models/asset_model.dart';
+import 'package:rollingstock/features/asset_type_master/models/asset_type_list_model.dart';
 import '../features/login_from_cdmm/controllers/api_client.dart';
 import '../features/login_from_cdmm/controllers/authenticator.dart';
 
@@ -13,25 +14,39 @@ class MasterServices extends GetConnect {
 
 
   Future<List<AssetListModel>> fetchAssetMaster() async {
-    final response = await api.get('asset/list');
-    if (response.statusCode == 401) {
-      Future.microtask(() {
-        if (Get.currentRoute != '/session-expired') {
-          Get.offAllNamed('/session-expired');
-        }
-      });
-      throw Exception("Session Expires");
-    }
+    try {
+      final response = await api.get('asset/list');
 
-    if (response.statusCode == 200 && response.body is List) {
-      final List data = response.body as List;
-      return data.map((e) => AssetListModel.fromJson(e)).toList();
-    } else if (response.statusCode == 404) {
+      if (response.statusCode == 401) {
+        Future.microtask(() {
+          if (Get.currentRoute != '/session-expired') {
+            Get.offAllNamed('/session-expired');
+          }
+        });
+        throw Exception("Session Expired");
+      }
+
+      if (response.statusCode == 200 && response.body is List) {
+        final List data = response.body as List;
+        return data.map((e) => AssetListModel.fromJson(e)).toList();
+      } else if (response.statusCode == 404) {
+        return <AssetListModel>[];
+      } else {
+        throw Exception("Failed to load asset data");
+      }
+    } catch (e, stackTrace) {
+      // Log error for debugging
+      print('Error occurred in fetchAssetMaster ===> $e');
+      print('StackTrace ===> $stackTrace');
+
+      // Optionally show error to user
+      Get.snackbar("Error", "Unable to load asset list. Please try again.");
+
+      // Return an empty list instead of crashing
       return <AssetListModel>[];
-    } else {
-      throw Exception("Failed to load Coach Data:");
     }
   }
+
 
   Future<List<AssetModel>> fetchAssetDetail({required String assetNo}) async {
     try {
@@ -73,6 +88,32 @@ class MasterServices extends GetConnect {
 
   Future<int?> saveAssetMaster({Map? input}) async {
     final response = await api.post('asset/saveOrUpdate', input);
+    return response.statusCode;
+  }
+
+  Future<List<AssetTypeListModel>> fetchAssetTypeMaster() async {
+    final response = await api.get('asset-type/list');
+    if (response.statusCode == 401) {
+      Future.microtask(() {
+        if (Get.currentRoute != '/session-expired') {
+          Get.offAllNamed('/session-expired');
+        }
+      });
+      throw Exception("Session Expires");
+    }
+
+    if (response.statusCode == 200 && response.body is List) {
+      final List data = response.body as List;
+      return data.map((e) => AssetTypeListModel.fromJson(e)).toList();
+    } else if (response.statusCode == 404) {
+      return <AssetTypeListModel>[];
+    } else {
+      throw Exception("Failed to load asset type Data:");
+    }
+  }
+
+  Future<int?> saveAssetTypeMaster({Map? input}) async {
+    final response = await api.post('asset-type/saveOrUpdate', input);
     return response.statusCode;
   }
 

@@ -10,6 +10,8 @@ abstract class Routes {
   static const ASSET_DETAIL_VIEW = _Paths.ASSET_DETAIL_VIEW;
 
   static const ASSET_EDIT_PAGE = _Paths.ASSET_EDIT_PAGE;
+
+  static const ASSET_TYPE_MASTER = _Paths.ASSET_TYPE_MASTER;
 }
 
 abstract class _Paths {
@@ -22,4 +24,6 @@ abstract class _Paths {
   static const ASSET_DETAIL_VIEW = '/assetInfo';
 
   static const ASSET_EDIT_PAGE = '/assetEditPage';
+
+  static const ASSET_TYPE_MASTER = '/assetTypeMaster';
 }

@@ -1,14 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:rollingstock/common_function/widgets/text.dart';
 import 'package:rollingstock/features/asset_master/controllers/asset_master_controller.dart';
-
 import '../../../common_function/widgets/datepicker.dart';
-import '../../../common_function/widgets/dropdown.dart';
-import '../../../common_function/widgets/text_static.dart';
 
 class AssetMasterEditPage extends StatefulWidget {
   const AssetMasterEditPage({super.key});
@@ -72,8 +66,7 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
   }
 
   int count = 0;
-  void setValue(
-      ) {
+  void setValue() {
 
     // Assign dropdowns (RxnString to non-reactive)
 
@@ -81,68 +74,68 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
       assetNoController.text = controller.assetModel?.assetMaster?.assetNo  ?? '';
     }
 
-   /* if (controller.assetModel?.assetMaster?.assetType?.assetType != null) {
-        assetTypeController.text = controller.assetModel?.assetMaster?.assetType?.assetType  ?? '';
+   /* if (controllers.assetModel?.assetMaster?.assetType?.assetType != null) {
+        assetTypeController.text = controllers.assetModel?.assetMaster?.assetType?.assetType  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.assetCategory != null) {
-      assetCategoryController.text = controller.assetModel?.assetMaster?.assetType?.assetCategory  ?? '';
+    if (controllers.assetModel?.assetMaster?.assetType?.assetCategory != null) {
+      assetCategoryController.text = controllers.assetModel?.assetMaster?.assetType?.assetCategory  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.assetSubType != null) {
-      assetSubTypeController.text = controller.assetModel?.assetMaster?.assetType?.assetSubType  ?? '';
+    if (controllers.assetModel?.assetMaster?.assetType?.assetSubType != null) {
+      assetSubTypeController.text = controllers.assetModel?.assetMaster?.assetType?.assetSubType  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.designType != null) {
-      designTypeController.text = controller.assetModel?.assetMaster?.assetType?.designType  ?? '';
+    if (controllers.assetModel?.assetMaster?.assetType?.designType != null) {
+      designTypeController.text = controllers.assetModel?.assetMaster?.assetType?.designType  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.traction != null) {
-      tractionController.text = controller.assetModel?.assetMaster?.assetType?.traction  ?? '';
+    if (controllers.assetModel?.assetMaster?.assetType?.traction != null) {
+      tractionController.text = controllers.assetModel?.assetMaster?.assetType?.traction  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.gaugeType != null) {
-      gaugeTypeController.text = controller.assetModel?.assetMaster?.assetType?.gaugeType  ?? '';
+    if (controllers.assetModel?.assetMaster?.assetType?.gaugeType != null) {
+      gaugeTypeController.text = controllers.assetModel?.assetMaster?.assetType?.gaugeType  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.assetType?.codalLifeMonths != null) {
-      codalLifeMonthsController.text = controller.assetModel?.assetMaster?.assetType?.codalLifeMonths.toString()  ?? '';
+    if (controllers.assetModel?.assetMaster?.assetType?.codalLifeMonths != null) {
+      codalLifeMonthsController.text = controllers.assetModel?.assetMaster?.assetType?.codalLifeMonths.toString()  ?? '';
     }
 */
     if (controller.assetModel?.assetMaster?.assetType?.validFlag != null) {
       validFlag.text = controller.assetModel?.assetMaster?.assetType?.validFlag.toString()  ?? '';
     }
     /*---------------------------------------------------not required fields--------------------------------------*/
-    /*if (controller.assetModel?.assetMaster?.owner?.ownerCode != null) {
-      ownerCodeController.text = controller.assetModel?.assetMaster?.owner?.ownerCode  ?? '';
+    /*if (controllers.assetModel?.assetMaster?.owner?.ownerCode != null) {
+      ownerCodeController.text = controllers.assetModel?.assetMaster?.owner?.ownerCode  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.ownerShortName != null) {
-      ownerShortNameController.text = controller.assetModel?.assetMaster?.owner?.ownerShortName  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.ownerShortName != null) {
+      ownerShortNameController.text = controllers.assetModel?.assetMaster?.owner?.ownerShortName  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.ownerFullName != null) {
-      ownerFullNameController.text = controller.assetModel?.assetMaster?.owner?.ownerFullName  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.ownerFullName != null) {
+      ownerFullNameController.text = controllers.assetModel?.assetMaster?.owner?.ownerFullName  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.ownerType != null) {
-      ownerTypeController.text = controller.assetModel?.assetMaster?.owner?.ownerType  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.ownerType != null) {
+      ownerTypeController.text = controllers.assetModel?.assetMaster?.owner?.ownerType  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.contactPerson != null) {
-      contactPersonController.text = controller.assetModel?.assetMaster?.owner?.contactPerson  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.contactPerson != null) {
+      contactPersonController.text = controllers.assetModel?.assetMaster?.owner?.contactPerson  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.contactPhone != null) {
-      contactPhoneController.text = controller.assetModel?.assetMaster?.owner?.contactPhone  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.contactPhone != null) {
+      contactPhoneController.text = controllers.assetModel?.assetMaster?.owner?.contactPhone  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.contactEmail != null) {
-      contactEmailController.text = controller.assetModel?.assetMaster?.owner?.contactEmail  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.contactEmail != null) {
+      contactEmailController.text = controllers.assetModel?.assetMaster?.owner?.contactEmail  ?? '';
     }
 
-    if (controller.assetModel?.assetMaster?.owner?.address != null) {
-      addressController.text = controller.assetModel?.assetMaster?.owner?.address  ?? '';
+    if (controllers.assetModel?.assetMaster?.owner?.address != null) {
+      addressController.text = controllers.assetModel?.assetMaster?.owner?.address  ?? '';
     }
 */
     if (controller.assetModel?.assetMaster?.depot != null) {
@@ -183,10 +176,10 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
 
     /*---------------------------------------------------not required fields--------------------------------------*/
     // Image fields
-    // frontImage = controller.frontImage.value;
-    // backImage = controller.backImage.value;
-    // endPannelImage = controller.endPannelImage.value;
-    // builtPlateImage = controller.builtPlateImage.value;
+    // frontImage = controllers.frontImage.value;
+    // backImage = controllers.backImage.value;
+    // endPannelImage = controllers.endPannelImage.value;
+    // builtPlateImage = controllers.builtPlateImage.value;
   }
 
   @override
@@ -219,20 +212,15 @@ class _AssetMasterEditPageState extends State<AssetMasterEditPage> {
               builder: (context, constraints) {
                 final double maxWidth = constraints.maxWidth;
                 const double spacing = 16.0;
-
-                // decide number of columns on breakpoints (adjust as needed)
                 final int crossAxisCount = maxWidth >= 1100
                     ? 3
                     : maxWidth >= 700
                     ? 2
                     : 1;
 
-                // compute available width per item (subtract total spacing between columns)
                 final double totalSpacing = (crossAxisCount - 1) * spacing;
                 final double itemWidth = (maxWidth - totalSpacing) / crossAxisCount;
 
-                // adjust childAspectRatio so GridView children height looks good
-                // Here we assume ~72 px height for a field; tweak if your CustomTextField is taller
                 final double childAspectRatio = 300 / 72;
 
                 return Column(

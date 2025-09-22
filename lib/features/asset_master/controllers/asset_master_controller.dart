@@ -31,7 +31,7 @@ class AssetMasterController extends GetxController {
       final data = await services.fetchAssetMaster();
       assetList.assignAll(data);
     } catch (e) {
-      Get.snackbar("Error", "Failed to load asset List");
+      Get.snackbar("Error", "Failed to load asset List..");
     } finally {
       isLoading.value = false;
     }
@@ -54,13 +54,13 @@ class AssetMasterController extends GetxController {
         assetModel = data.first;
         update();
 
-        // Navigate only if you need to open detail view immediately
+        // Navigate only if you need to open detail views immediately
         Get.toNamed(
           Routes.ASSET_DETAIL_VIEW,
-          arguments: {"model": assetModel},
+          arguments: {"models": assetModel},
         );
 
-        return assetModel; // ✅ Return the fetched model for further use
+        return assetModel; // ✅ Return the fetched models for further use
       } else {
         Get.snackbar("No Data", "No asset found for this Asset No.");
         return null;
@@ -80,7 +80,7 @@ class AssetMasterController extends GetxController {
       final response = await services.saveAssetMaster(input: data);
       Get.back();
       if (response == 200) {
-        showCustomSnackbar("Coach saved/updated successfully.");
+        showCustomSnackbar("Asset saved/updated successfully.");
         await Future.delayed(Duration(seconds: 1));
         fetchMasterData();
         Get.back();
@@ -125,7 +125,6 @@ class AssetMasterController extends GetxController {
       //   );
       // }
     } catch (e) {
-      print("error is --------> ${e.toString()}");
       showCustomSnackbar(
         "Error: Failed to process coach data",
         bgColor: Colors.red,

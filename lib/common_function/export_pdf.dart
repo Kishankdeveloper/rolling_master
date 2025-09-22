@@ -29,7 +29,7 @@ void exportToPdfCommanToView(
       .where(
         (e) =>
             !excludedFields.contains(e.key) &&
-            e.key != 'view' &&
+            e.key != 'views' &&
             e.key != 'document' &&
             e.key != 'id',
       )

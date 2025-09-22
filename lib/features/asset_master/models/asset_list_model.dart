@@ -93,9 +93,9 @@ class AssetType {
   String? remarks;
   bool? validFlag;
   String? createdAt;
-  Null updatedAt;
+  String? updatedAt;
   String? createdBy;
-  Null updatedBy;
+  String? updatedBy;
 
   AssetType(
       {this.dk,
@@ -164,9 +164,9 @@ class Owner {
   bool? validFlag;
   String? remarks;
   String? createdAt;
-  Null updatedAt;
+  String? updatedAt;
   String? createdBy;
-  Null updatedBy;
+  String? updatedBy;
 
   Owner(
       {this.dk,
