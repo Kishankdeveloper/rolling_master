@@ -7,7 +7,7 @@ import 'authenticator.dart';
 class ApiClient extends GetConnect {
   @override
   void onInit() {
-    httpClient.baseUrl = 'http://172.16.22.53:7004/'; // <-- prod base URL
+    httpClient.baseUrl = 'https://roams.cris.org.in/trgrsmaster/'; // <-- prod base URL
     //httpClient.baseUrl = 'https://roams.cris.org.in/trgemumaintenanceservices/'; // <-- test base URL
     httpClient.timeout = const Duration(seconds: 60);
     httpClient.addRequestModifier(requestInterceptor);

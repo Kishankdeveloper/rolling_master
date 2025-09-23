@@ -45,7 +45,7 @@ class AssetDetailScreen extends StatelessWidget {
                 const double minCardWidth = 250;
 
                 int crossAxisCount = (constraints.maxWidth / minCardWidth).floor();
-                if (crossAxisCount < 1) crossAxisCount = 1; // Ensure at least 1 column
+                if (crossAxisCount < 1) crossAxisCount = 1;
 
                 final items = [
                   buildInfoCard(
@@ -288,8 +288,6 @@ class AssetDetailScreen extends StatelessWidget {
                                       style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 16),),
                                     ElevatedButton.icon(
                                       onPressed: () async {
-                                        //asset_type_edit_form
-                                        print("previous assetModel data-------------------------> ${assetModel.assetMaster?.assetType?.assetCategory}");
                                         await Get.dialog(AssetTypeEditPage(assetModel: assetModel,));
                                       },
                                       icon: const Icon(Icons.edit, size: 18),

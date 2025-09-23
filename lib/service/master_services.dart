@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:rollingstock/features/asset_master/models/asset_list_model.dart';
 import 'package:rollingstock/features/asset_master/models/asset_model.dart';
+import 'package:rollingstock/features/asset_owner_master/models/asset_owner_model.dart';
 import 'package:rollingstock/features/asset_type_master/models/asset_type_list_model.dart';
 import '../features/login_from_cdmm/controllers/api_client.dart';
 import '../features/login_from_cdmm/controllers/authenticator.dart';
@@ -112,8 +113,34 @@ class MasterServices extends GetConnect {
     }
   }
 
+  Future<List<AssetOwnerModel>> fetchAssetOwnerMaster() async {
+    final response = await api.get('asset-owner/list');
+    if (response.statusCode == 401) {
+      Future.microtask(() {
+        if (Get.currentRoute != '/session-expired') {
+          Get.offAllNamed('/session-expired');
+        }
+      });
+      throw Exception("Session Expires");
+    }
+
+    if (response.statusCode == 200 && response.body is List) {
+      final List data = response.body as List;
+      return data.map((e) => AssetOwnerModel.fromJson(e)).toList();
+    } else if (response.statusCode == 404) {
+      return <AssetOwnerModel>[];
+    } else {
+      throw Exception("Failed to load asset type Data:");
+    }
+  }
+
   Future<int?> saveAssetTypeMaster({Map? input}) async {
     final response = await api.post('asset-type/saveOrUpdate', input);
+    return response.statusCode;
+  }
+
+  Future<int?> saveAssetOwnerMaster({Map? input}) async {
+    final response = await api.post('asset-owner/saveOrUpdate', input);
     return response.statusCode;
   }
 
