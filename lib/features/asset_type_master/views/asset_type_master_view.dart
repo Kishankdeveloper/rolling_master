@@ -16,12 +16,12 @@ class AssetTypeMasterView extends StatelessWidget {
           buildHeader(
               context,
               'Asset Type Master',
-              Icons.car_repair_outlined,
               false,
               false,
               null,
               null,
-              null
+              false,
+              null,
           ),
           Expanded(child: AssetTypeCardGrid())
         ],

@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:rollingstock/features/asset_owner_master/controllers/asset_owner_master.dart';
 import 'package:get/get.dart';
 
+import '../../../common_function/widgets/dropdown.dart';
 import '../../../common_function/widgets/text.dart';
 import '../../../common_function/widgets/text_static.dart';
 
@@ -35,10 +35,8 @@ class _AssetOwnerEditPageState extends State<AssetOwnerEditPage> {
   bool _isSubmitting = false;
 
   void setValue() {
-
-
     if (controllers.assetOwnerModel?.dk != null) {
-      assetOwnerID.text = '${controllers.assetOwnerModel?.dk}';
+      assetOwnerID.text = controllers.assetOwnerModel?.dk.toString() ?? "";
     }
 
     if (controllers.assetOwnerModel?.ownerCode != null) {
@@ -72,6 +70,10 @@ class _AssetOwnerEditPageState extends State<AssetOwnerEditPage> {
     if (controllers.assetOwnerModel?.address != null) {
       addressController.text = controllers.assetOwnerModel?.address  ?? '';
     }
+
+    if (controllers.assetOwnerModel?.validFlag != null) {
+      validFlag.text = '${controllers.assetOwnerModel?.validFlag}';
+    }
   }
 
   @override
@@ -81,7 +83,7 @@ class _AssetOwnerEditPageState extends State<AssetOwnerEditPage> {
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: EdgeInsets.symmetric(
-        horizontal: MediaQuery.of(context).size.width * 0.1,
+        horizontal: MediaQuery.of(context).size.width * 0.15,
         vertical: 40,
       ),
       child: Container(
@@ -113,7 +115,7 @@ class _AssetOwnerEditPageState extends State<AssetOwnerEditPage> {
                 final double totalSpacing = (crossAxisCount - 1) * spacing;
                 final double itemWidth = (maxWidth - totalSpacing) / crossAxisCount;
 
-                final double childAspectRatio = 300 / 72;
+                final double childAspectRatio = 320 / 72;
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,81 +134,84 @@ class _AssetOwnerEditPageState extends State<AssetOwnerEditPage> {
                       childAspectRatio: childAspectRatio,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
-
-                          CustomTextField(
+                        CustomTextField(
                           label: "Owner Code",
                           controller: ownerCodeController,
-                          isRequired: false,
+                          isRequired: true,
                           maxLength: 15,
-                          width: 300,
+                          width: itemWidth,
                         ),
+
                         CustomTextField(
                           label: "Owner Short Name",
                           controller: ownerShortNameController,
-                          isRequired: false,
+                          isRequired: true,
                           maxLength: 15,
-                          width: 300,
+                          width: itemWidth,
                         ),
-                        CustomStaticField(
-                          label: "Owner Full Name",
-                          value: ownerFullNameController.text,
-                          isRequired: false,
-                          width: 300,
-                        ),
+
                         CustomTextField(
+                          label: "Owner Full Name",
+                          controller: ownerFullNameController,
+                          isRequired: true,
+                          maxLength: 30,
+                          width: itemWidth,
+                        ),
+
+                        CustomDropdownField(
                           label: "Owner Type",
-                          controller: ownerTypeController,
-                          isRequired: false,
-                          maxLength: 15,
+                          isRequired: true,
+                          value: ownerTypeController.text.isEmpty ? null : ownerTypeController.text,
+                          onChanged: (v) =>
+                          ownerTypeController.text = (v)!,
+                          hintText: "Select",
+                          items:  ["RLY", "DEPOT", "ZONE", "DIVISION"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
                           width: 300,
                         ),
+
                         CustomTextField(
                           label: "Contact Person",
                           controller: contactPersonController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
+                          isRequired: true,
+                          maxLength: 20,
+                          width: itemWidth,
                         ),
-                        CustomStaticField(
+
+                        CustomTextField(
                           label: "Contact Email",
-                          value: contactEmailController.text,
-                          isRequired: false,
-                          width: 300,
+                          controller: contactEmailController,
+                          isRequired: true,
+                          maxLength: 50,
+                          width: itemWidth,
                         ),
+
                         CustomTextField(
                           label: "Contact Phone",
                           controller: contactPhoneController,
                           isRequired: false,
                           maxLength: 15,
-                          width: 300,
-                        ),
+                          width: itemWidth),
 
-                          CustomStaticField(
+                        CustomStaticField(
                           label: "Address",
                           value: addressController.text,
                           isRequired: false,
-                          width: 300,
+                          width: itemWidth,
                         ),
-                        CustomTextField(
-                          label: "Valid Flag",
-                          controller: validFlag,
-                          isRequired: true,
-                          maxLength: 15,
-                          width: 300,
-                        ),
+
                         CustomTextField(
                           label: "Remarks",
                           controller: remarkController,
-                          isRequired: false,
+                          isRequired: true,
                           maxLength: 15,
-                          width: 300,
-                        ),
-                        CustomTextField(
-                          label: "Created By",
-                          controller: createdByController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
+                          width: itemWidth,
                         ),
                       ],
                     ),
@@ -234,16 +239,15 @@ class _AssetOwnerEditPageState extends State<AssetOwnerEditPage> {
                                   {
                                     "dk": assetOwnerID.text,
                                     "ownerCode": ownerCodeController.text,
-                                    "ownerShortName": ownerShortNameController,
+                                    "ownerShortName": ownerShortNameController.text,
                                     "ownerFullName": ownerFullNameController.text,
                                     "ownerType": ownerTypeController.text,
                                     "contactPerson": contactPersonController.text,
                                     "contactEmail": contactEmailController.text,
                                     "contactPhone": contactPhoneController.text,
                                     "address": addressController.text,
-                                    "validFlag": validFlag.text,
+                                //    "validFlag": validFlag.text,
                                     "remarks": remarkController.text,
-                                    "createdBy": createdByController.text,
                                   }
                               };
                               // TODO: collect data & submit

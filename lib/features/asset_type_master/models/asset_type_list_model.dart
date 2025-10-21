@@ -1,4 +1,4 @@
-class AssetTypeListModel {
+class AssetTypeModel {
   int? dk;
   String? assetCategory;
   String? assetType;
@@ -14,7 +14,7 @@ class AssetTypeListModel {
   String? createdBy;
   String? updatedBy;
 
-  AssetTypeListModel(
+  AssetTypeModel(
       {this.dk,
         this.assetCategory,
         this.assetType,
@@ -30,7 +30,7 @@ class AssetTypeListModel {
         this.createdBy,
         this.updatedBy});
 
-  AssetTypeListModel.fromJson(Map<String, dynamic> json) {
+  AssetTypeModel.fromJson(Map<String, dynamic> json) {
     dk = json['dk'];
     assetCategory = json['assetCategory'];
     assetType = json['assetType'];

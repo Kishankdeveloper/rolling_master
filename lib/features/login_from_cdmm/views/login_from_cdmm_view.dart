@@ -8,8 +8,9 @@ import '../controllers/login_from_cdmm_controller.dart';
 
 class LoginFromCdmmView extends StatefulWidget {
   final String token;
+  final String origin;
 
-  const LoginFromCdmmView({super.key, required this.token});
+  const LoginFromCdmmView({super.key, required this.token,  required this.origin});
 
   @override
   State<LoginFromCdmmView> createState() => _LoginFromCdmmViewState();
@@ -22,6 +23,7 @@ class _LoginFromCdmmViewState extends State<LoginFromCdmmView> {
   void _initService() async {
     EasyLoading.show(status: 'Authenticating...');
     loginFromCdmmController.token = widget.token;
+    loginFromCdmmController.origin = widget.origin;
     await loginFromCdmmController.checkAuthFormCdmm();
   }
 

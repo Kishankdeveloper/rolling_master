@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rollingstock/features/asset_owner_master/controllers/asset_owner_master.dart';
+import 'package:rollingstock/features/asset_owner_master/views/asset_owner_edit_page.dart';
 import '../../../common_function/widgets/info_rows.dart';
 
 class AssetOwnerCardGrid extends StatelessWidget {
   final AssetOwnerMasterController controller = Get.put(AssetOwnerMasterController());
   AssetOwnerCardGrid({super.key});
-  final List<Color> cardColors = [
-    Color(0xFFE3F2FD),
-    Color(0xFFF1F8E9),
-    Color(0xFFFFF3E0),
-    Color(0xFFF3E5F5),
-    Color(0xFFFFEBEE),
-    Color(0xFFE0F7FA),
-    Color(0xFFFFFDE7),
-    Color(0xFFE8F5E9),
-    Color(0xFFFBE9E7),
-    Color(0xFFECEFF1),
+  final List<List<Color>> gradients = [
+    [Color(0xFFBBDEFB), Color(0xFF64B5F6)],
+    [Color(0xFFC8E6C9), Color(0xFFA5D6A7)],
+    [Color(0xFFFFE0B2), Color(0xFFFFCC80)],
+    [Color(0xFFE1BEE7), Color(0xFFCE93D8)],
+    [Color(0xFFFFCDD2), Color(0xFFEF9A9A)],
+    [Color(0xFFB2EBF2), Color(0xFF80DEEA)],
+    [Color(0xFFFFF9C4), Color(0xFFFFF59D)],
+    [Color(0xFFC8E6C9), Color(0xFFB2DFDB)],
+    [Color(0xFFFFE0B2), Color(0xFFFFCCBC)],
+    [Color(0xFFECEFF1), Color(0xFFCFD8DC)],
   ];
 
   @override
@@ -29,7 +30,52 @@ class AssetOwnerCardGrid extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Obx(() => Text("Total Asset Count : ${controller.filteredAssets.length}")),
+              Column(
+                children: [
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.add, color: Colors.white),
+                    label: const Text(
+                      "Add Asset Owner",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.deepPurple,
+                      foregroundColor: Colors.white,
+                      elevation: 5,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () async {
+                      await Get.dialog(AssetOwnerEditPage());
+                    },
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Obx(() => Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                          color: Colors.lightBlue.shade100,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.lightBlue.shade300, width: 1)
+                      ),
+                      child: Text("Total Asset Owner : ${controller.filteredAssets.length}",
+                          style: TextStyle(
+                              color: Colors.lightBlue.shade600,
+                              fontWeight: FontWeight.bold,
+                              fontStyle: FontStyle.italic
+                          )
+                      ))),
+                ],
+              ),
               SizedBox(
                 width: 220,
                 child: TextField(
@@ -86,7 +132,7 @@ class AssetOwnerCardGrid extends StatelessWidget {
                     ),
                     itemBuilder: (context, index) {
                       final asset = controller.filteredAssets[index];
-                      final cardColor = cardColors[index % cardColors.length];
+                      final gradient = gradients[index % gradients.length];
                       return MouseRegion(
                         cursor: SystemMouseCursors.click,
                         onEnter: (_) => controller.hoveredIndex.value = index,
@@ -94,13 +140,20 @@ class AssetOwnerCardGrid extends StatelessWidget {
                         child: GestureDetector(
                           //       onTap: () => controller.onAssetCardTap(asset.assetCategory!),
                           child: Card(
-                            color: cardColor,
                             elevation: 2,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: Padding(
+                            clipBehavior: Clip.antiAlias,
+                            child: Container(
                               padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: gradient,
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

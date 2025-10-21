@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rollingstock/features/asset_master/models/asset_model.dart';
 import 'package:rollingstock/features/asset_master/views/asset_master_edit_page.dart';
-import 'package:rollingstock/features/asset_type_master/views/asset_type_edit_page.dart';
+import 'package:rollingstock/features/asset_owner_master/views/asset_owner_edit_page.dart';
 import '../../../common_function/display_items.dart';
 import '../../../common_function/widgets/header.dart';
 
@@ -10,14 +10,6 @@ class AssetDetailScreen extends StatelessWidget {
  // final AssetMasterController controllers = Get.put(AssetMasterController());
    AssetDetailScreen({super.key});
 
-  String? getFieldValue(dynamic model, String fieldName) {
-    try {
-      final Map<String, dynamic> map = extractFields(model);
-      return map[fieldName]?.toString();
-    } catch (e) {
-      return null;
-    }
-  }
    final AssetModel assetModel = Get.arguments['models'] as AssetModel;
 
    @override
@@ -28,12 +20,12 @@ class AssetDetailScreen extends StatelessWidget {
           buildHeader(
               context,
               'Asset Details',
-              Icons.car_repair_outlined,
               true,
               false,
              null,
               null,
-              null
+              true,
+              null,
           ),
           SizedBox(
             height: 15,
@@ -41,7 +33,7 @@ class AssetDetailScreen extends StatelessWidget {
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
-                // Minimum width each card should have
+
                 const double minCardWidth = 250;
 
                 int crossAxisCount = (constraints.maxWidth / minCardWidth).floor();
@@ -281,29 +273,8 @@ class AssetDetailScreen extends StatelessWidget {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8),
-                                child:  Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("Asset Type Master Details :-",
-                                      style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 16),),
-                                    ElevatedButton.icon(
-                                      onPressed: () async {
-                                        await Get.dialog(AssetTypeEditPage(assetModel: assetModel,));
-                                      },
-                                      icon: const Icon(Icons.edit, size: 18),
-                                      label: const Text('Edit'),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.pink.shade500,
-                                        foregroundColor: Colors.white,
-                                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                                        textStyle: const TextStyle(fontSize: 14),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                child: Text("Asset Type Details :-",
+                                  style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 16),),
                               ),
                               Divider(color: Colors.blue.withValues(alpha: 0.2),),
                               GridView.count(
@@ -334,28 +305,7 @@ class AssetDetailScreen extends StatelessWidget {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text("Asset Owner Master Details :-", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 16),),
-                                    ElevatedButton.icon(
-                                      onPressed: () {
-                                        //asset_type_edit_form
-                                      },
-                                      icon: const Icon(Icons.edit, size: 18),
-                                      label: const Text('Edit'),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.pink.shade500,
-                                        foregroundColor: Colors.white,
-                                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                                        textStyle: const TextStyle(fontSize: 14),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(8),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                child: Text("Asset Owner Details :-", style: TextStyle(color: Colors.blue, fontWeight: FontWeight.bold, fontSize: 16),),
                               ),
                               Divider(color: Colors.blue.withValues(alpha: 0.2),),
                               GridView.count(

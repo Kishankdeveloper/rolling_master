@@ -7,18 +7,19 @@ import '../../../common_function/custom_snackbar.dart';
 import '../../../common_function/user_info.dart';
 import '../../../service/master_services.dart';
 import '../../asset_master/models/asset_model.dart';
+import '../views/asset_type_edit_page.dart';
 
 class AssetTypeMasterController extends GetxController {
 
   var isLoading = false.obs;
   final UserInfo userInfo = Get.find();
 
-  RxList<AssetTypeListModel> assetList = <AssetTypeListModel>[].obs;
-  RxList<AssetTypeListModel> allAssetList = <AssetTypeListModel>[].obs;
+  RxList<AssetTypeModel> assetList = <AssetTypeModel>[].obs;
+  RxList<AssetTypeModel> allAssetList = <AssetTypeModel>[].obs;
   final services = Get.put(MasterServices());
   final RxString searchQuery = ''.obs;
 
-  AssetModel? assetModel ;
+  AssetTypeModel? assetTypeModel ;
   final hoveredIndex = (-1).obs;
 
 
@@ -40,7 +41,7 @@ class AssetTypeMasterController extends GetxController {
     }
   }
 
-  List<AssetTypeListModel> get filteredAssets {
+  List<AssetTypeModel> get filteredAssets {
     if (searchQuery.value.isEmpty) return assetList;
     return assetList.where((asset) {
       final assetNo = asset.assetType?.toLowerCase() ?? '';
@@ -53,9 +54,9 @@ class AssetTypeMasterController extends GetxController {
       final response = await services.saveAssetTypeMaster(input: data);
       Get.back();
       if (response == 200) {
-        showCustomSnackbar("Asset saved/updated successfully.");
+        showCustomSnackbar("Asset Type saved/updated successfully.");
         await Future.delayed(Duration(seconds: 1));
-        Get.offAndToNamed(Routes.ASSET_MASTER);
+        Get.offAndToNamed(Routes.ASSET_TYPE_MASTER);
       } else {
         showCustomSnackbar("Internal server error");
       }
@@ -67,8 +68,16 @@ class AssetTypeMasterController extends GetxController {
     }
   }
 
- // void onAssetCardTap(String assetId) async {
-    // call here asset details api here...
- //   await fetchMasterDataById(assetId);
- // }
+ void onAssetCardTap(String assetId) async {
+ //   call here asset details api here...
+   try {
+     final data = await services.fetchAssetTypeDetail(assetID: assetId);
+     assetTypeModel = data[0];
+     await Get.dialog(AssetTypeEditPage());
+   } catch (e) {
+     Get.snackbar("Error", "Failed to get asset Type detail");
+   } finally {
+
+   }
+ }
 }

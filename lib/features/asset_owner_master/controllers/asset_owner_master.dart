@@ -56,6 +56,7 @@ class AssetOwnerMasterController extends GetxController {
         showCustomSnackbar("Internal server error");
       }
     } catch (e) {
+      print("owner error is ===> ${e.toString()}");
       showCustomSnackbar(
         "Error: Failed to process asset data",
         bgColor: Colors.red,

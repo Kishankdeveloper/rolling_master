@@ -42,8 +42,12 @@ class LoginFromCdmmController extends GetxController {
         EasyLoading.dismiss();
         if (origin == Routes.ASSET_MASTER) {
           Get.offAllNamed(Routes.ASSET_MASTER);
-        } else {
-          Get.offAllNamed(Routes.ASSET_MASTER);
+        } else if(origin == Routes.ASSET_TYPE_MASTER) {
+          Get.offAllNamed(Routes.ASSET_TYPE_MASTER);
+        } else if(origin ==  Routes.ASSET_OWNER_MASTER){
+          Get.offAllNamed(Routes.ASSET_OWNER_MASTER);
+        } else if(origin == Routes.MANUFACTURE_MASTER) {
+          Get.offAllNamed(Routes.MANUFACTURE_MASTER);
         }
       },
     );

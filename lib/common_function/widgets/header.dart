@@ -4,11 +4,11 @@ import 'package:get/get.dart';
 Widget buildHeader(
   BuildContext context,
   String title,
-  IconData iconData,
   bool isEditRequired,
   bool isPdfRequired,
   dynamic data,
   VoidCallback? onEdit,
+    bool showBackButton,
   VoidCallback? onPdf, {
   VoidCallback? onOpenWindow,
 }) {
@@ -18,7 +18,16 @@ Widget buildHeader(
   return Container(
     width: double.infinity,
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-    color: Colors.blueGrey.shade50,
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Colors.lightBlue,
+          Colors.blue.shade200,
+        ],
+      ),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -26,14 +35,13 @@ Widget buildHeader(
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            IconButton(
+            showBackButton ? IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: Get.back,
               tooltip: "Back",
               color: Colors.blueGrey,
-            ) ,
+            ) : SizedBox.shrink(),
             const SizedBox(width: 4),
-            Icon(iconData, color: Colors.blueGrey, size: 24),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

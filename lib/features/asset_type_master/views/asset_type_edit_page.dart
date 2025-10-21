@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rollingstock/features/asset_master/models/asset_model.dart';
+import '../../../common_function/widgets/dropdown.dart';
 import '../../../common_function/widgets/text.dart';
 import '../controllers/asset_type_master_controller.dart';
 
 class AssetTypeEditPage extends StatefulWidget {
-  final AssetModel assetModel;
-  const AssetTypeEditPage({super.key, required this.assetModel});
+  const AssetTypeEditPage({super.key});
 
   @override
   State<AssetTypeEditPage> createState() => _AssetTypeEditPageState();
@@ -32,44 +32,44 @@ class _AssetTypeEditPageState extends State<AssetTypeEditPage> {
   void setValue() {
     // Assign dropdowns (RxnString to non-reactive)
 
-    if (widget.assetModel.assetMaster?.assetType?.dk != null) {
-      assetID.text = widget.assetModel.assetMaster?.assetType?.dk.toString()  ?? '';
+    if (controller.assetTypeModel?.dk != null) {
+      assetID.text = controller.assetTypeModel?.dk.toString()  ?? '';
     }
 
-     if (widget.assetModel.assetMaster?.assetType?.assetType != null) {
-        assetTypeController.text = widget.assetModel.assetMaster?.assetType?.assetType  ?? '';
+     if (controller.assetTypeModel?.assetType != null) {
+        assetTypeController.text = controller.assetTypeModel?.assetType  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.assetCategory != null) {
-      assetCategoryController.text = widget.assetModel.assetMaster?.assetType?.assetCategory  ?? '';
+    if (controller.assetTypeModel?.assetCategory != null) {
+      assetCategoryController.text = controller.assetTypeModel?.assetCategory  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.assetSubType != null) {
-      assetSubTypeController.text = widget.assetModel.assetMaster?.assetType?.assetSubType  ?? '';
+    if (controller.assetTypeModel?.assetSubType != null) {
+      assetSubTypeController.text = controller.assetTypeModel?.assetSubType  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.designType != null) {
-      designTypeController.text = widget.assetModel.assetMaster?.assetType?.designType  ?? '';
+    if (controller.assetTypeModel?.designType != null) {
+      designTypeController.text = controller.assetTypeModel?.designType  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.traction != null) {
-      tractionController.text = widget.assetModel.assetMaster?.assetType?.traction  ?? '';
+    if (controller.assetTypeModel?.traction != null) {
+      tractionController.text = controller.assetTypeModel?.traction  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.gaugeType != null) {
-      gaugeTypeController.text = widget.assetModel.assetMaster?.assetType?.gaugeType  ?? '';
+    if (controller.assetTypeModel?.gaugeType != null) {
+      gaugeTypeController.text = controller.assetTypeModel?.gaugeType  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.codalLifeMonths != null) {
-      codalLifeMonthsController.text = widget.assetModel.assetMaster?.assetType?.codalLifeMonths.toString()  ?? '';
+    if (controller.assetTypeModel?.codalLifeMonths != null) {
+      codalLifeMonthsController.text = controller.assetTypeModel?.codalLifeMonths.toString()  ?? '';
     }
 
-    if (widget.assetModel.assetMaster?.assetType?.validFlag != null) {
-      validFlag.text = widget.assetModel.assetMaster?.assetType?.validFlag.toString()  ?? '';
+    if (controller.assetTypeModel?.validFlag != null) {
+      validFlag.text = controller.assetTypeModel?.validFlag.toString()  ?? '';
     }
 
-     if (widget.assetModel.assetMaster?.remarks != null) {
-       remarkController.text = widget.assetModel.assetMaster?.remarks  ?? '';
+     if (controller.assetTypeModel?.remarks != null) {
+       remarkController.text = controller.assetTypeModel?.remarks  ?? '';
      }
   }
 
@@ -130,102 +130,122 @@ class _AssetTypeEditPageState extends State<AssetTypeEditPage> {
                       childAspectRatio: childAspectRatio,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
-                         CustomTextField(
+                        CustomDropdownField(
                           label: "Asset Category",
-                          controller: assetCategoryController,
                           isRequired: true,
-                          maxLength: 15,
+                          value: assetCategoryController.text.isEmpty ? null : assetCategoryController.text,
+                          onChanged: (v) =>
+                          assetCategoryController.text = (v)!,
+                          hintText: "Select",
+                          items:  ["COACH", "WAGON", "ENGINE"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
                           width: 300,
                         ),
-                        CustomTextField(
-                          label: "Asset SubCategory",
-                          controller: assetSubTypeController,
-                          isRequired: true,
-                          maxLength: 15,
-                          width: 300,
-                        ),
-                        CustomTextField(
+
+                        CustomDropdownField(
                           label: "Asset Type",
-                          controller: assetTypeController,
                           isRequired: true,
-                          maxLength: 15,
+                          value: assetTypeController.text.isEmpty ? null : assetTypeController.text,
+                          onChanged: (v) =>
+                          assetTypeController.text = (v as String?)!,
+                          hintText: "Select",
+                          items:  ["EMU", "DEMU", "MEMU", "LHB", "ICF", "TC"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
                           width: 300,
                         ),
-                        CustomTextField(
+
+                        CustomDropdownField(
                           label: "Asset Sub Type",
-                          controller: assetSubTypeController,
                           isRequired: true,
-                          maxLength: 15,
+                          value: assetSubTypeController.text.isEmpty ? null : assetSubTypeController.text,
+                          onChanged: (v) =>
+                          assetSubTypeController.text = (v)!,
+                          hintText: "Select",
+                          items:  ["YFS", "BYSZZ", "EWDMCS1", "YSSZ", "EMU", "ACEMUB", "ACDCEMUD", "EWMCSAC", "TC", "S/DMU", "SMN/DMU", "GSRDMU", "DTC", "DTC2", "TCV", "TCAC", "SPICAC", "GSLRDMU", "DDTC1JK", "DDPC2", "DPC2JK", "DDPC3"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
                           width: 300,
                         ),
-                        CustomTextField(
+
+                        CustomDropdownField(
                           label: "Asset Traction",
-                          controller: tractionController,
                           isRequired: true,
-                          maxLength: 15,
+                          value: tractionController.text.isEmpty ? null : tractionController.text,
+                          onChanged: (v) =>
+                          tractionController.text = (v)!,
+                          hintText: "Select",
+                          items:  ["Electric", "Diesel"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
                           width: 300,
                         ),
-                        CustomTextField(
+
+                        CustomDropdownField(
+                          label: "Design Type",
+                          isRequired: true,
+                          value: designTypeController.text.isEmpty ? null : designTypeController.text,
+                          onChanged: (v) =>
+                          designTypeController.text = (v)!,
+                          hintText: "Select",
+                          items:  ["TC", "DTC", "DMC", "NDMC", "MC", "AC 3-Tier"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
+                          width: 300,
+                        ),
+
+                        CustomDropdownField(
                           label: "Gauge Type",
-                          controller: gaugeTypeController,
                           isRequired: true,
-                          maxLength: 15,
+                          value: gaugeTypeController.text.isEmpty ? null : gaugeTypeController.text,
+                          onChanged: (v) =>
+                          gaugeTypeController.text = (v)!,
+                          hintText: "Select",
+                          items:  ["BG"]
+                              .map(
+                                (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          )
+                              .toList(),
                           width: 300,
                         ),
+
                          CustomTextField(
                           label: "Codal Life Months",
                           controller: codalLifeMonthsController,
+
                           isRequired: true,
                           maxLength: 15,
                           width: 300,
                         ),
-                        /*  CustomTextField(
-                          label: "Owner Code",
-                          controller: ownerCodeController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
-                        ),
-                        CustomTextField(
-                          label: "Owner Short Name",
-                          controller: ownerShortNameController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
-                        ),
-                        CustomStaticField(
-                          label: "Owner Full Name",
-                          value: ownerFullNameController.text,
-                          isRequired: false,
-                          width: 300,
-                        ),
-                        CustomTextField(
-                          label: "Owner Type",
-                          controller: ownerTypeController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
-                        ),
-                        CustomTextField(
-                          label: "Contact Person",
-                          controller: contactPersonController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
-                        ),
-                        CustomStaticField(
-                          label: "Contact Email",
-                          value: contactEmailController.text,
-                          isRequired: false,
-                          width: 300,
-                        ),
-                        CustomTextField(
-                          label: "Contact Phone",
-                          controller: contactPhoneController,
-                          isRequired: false,
-                          maxLength: 15,
-                          width: 300,
-                        ),*/
 
                         CustomTextField(
                           label: "Remarks",
@@ -260,7 +280,7 @@ class _AssetTypeEditPageState extends State<AssetTypeEditPage> {
                                   {
                                     "dk": assetID.text,
                                     "assetCategory": assetCategoryController.text,
-                                    "assetType": assetSubTypeController.text,
+                                    "assetType": assetTypeController.text,
                                     "designType": designTypeController.text,
                                     "assetSubType": assetSubTypeController.text,
                                     "traction": tractionController.text,
